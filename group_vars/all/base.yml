@@ -198,6 +198,7 @@ base_projectdiscovery_tools:
   - tlsx  # Fast and configurable TLS/SSL data collection tool
   # Lightweight HTTP server for quick file sharing and testing
   - simplehttpserver
+  - shuffledns  # MassDNS wrapper to enumerate valid subdomains using active bruteforce
 
 base_pdtm_latest_release_url: "https://api.github.com/repos/\
   projectdiscovery/pdtm/releases/latest"
