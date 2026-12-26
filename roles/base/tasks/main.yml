@@ -14,6 +14,26 @@
     cache_valid_time: 3600
     upgrade: full
 
+- name: Setup some essential paths
+  become: true
+  become_user: "{{ local_username }}"
+  block:
+    - name: Set bin path for rust/cargo, pipx, and golang
+      ansible.builtin.blockinfile:
+        path: "/home/{{ local_username }}/.zshrc"
+        marker: "# {mark} ANSIBLE MANAGED BLOCK - bin paths"
+        block: |
+          # rust binaries installed using cargo
+          export PATH="$PATH:/home/{{ local_username }}/.cargo/bin"
+
+          # golang binaries
+          export PATH="$PATH:/home/{{ local_username }}/go/bin"
+
+          # pipx binaries
+          export PATH="$PATH:/home/{{ local_username }}/.local/bin"
+        create: true
+        mode: '0644'
+
 - name: "Enable passwordless sudo for user {{ local_username }}"
   ansible.builtin.user:
     name: "{{ local_username }}"
@@ -380,26 +400,6 @@
       loop_control:
         pause: 1  # slow down downloads to avoid server overload
       notify: Refresh fonts cache
-
-- name: Setup some essential paths
-  become: true
-  become_user: "{{ local_username }}"
-  block:
-    - name: Set bin path for rust/cargo, pipx, and golang
-      ansible.builtin.blockinfile:
-        path: "/home/{{ local_username }}/.zshrc"
-        marker: "# {mark} ANSIBLE MANAGED BLOCK - bin paths"
-        block: |
-          # rust binaries installed using cargo
-          export PATH="$PATH:/home/{{ local_username }}/.cargo/bin"
-
-          # golang binaries
-          export PATH="$PATH:/home/{{ local_username }}/go/bin"
-
-          # pipx binaries
-          export PATH="$PATH:/home/{{ local_username }}/.local/bin"
-        create: true
-        mode: '0644'
 
 - name: Generate ssh keys
   become: true
