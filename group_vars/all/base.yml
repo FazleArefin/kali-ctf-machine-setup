@@ -143,6 +143,7 @@ base_pipx_packages:
   - volatility3  # Advanced memory forensics framework
   - maigret  # OSINT tool to search for usernames across hundreds of platforms
   - uv  # Python package and project manager
+  - flare-capa # Identify capabilities in executable files
 
 base_cargo_packages:
   - tlrc  # Official tldr rust client
